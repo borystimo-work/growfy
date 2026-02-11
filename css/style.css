@@ -88,6 +88,10 @@ a,
   display: inline-block;
 }
 
+span {
+  display: inline-block;
+}
+
 a:focus,
 a:active {
   outline: none;
@@ -1291,23 +1295,13 @@ body._touch .menu__item._active .menu__arrow {
 
 .images-main__item {
   overflow: hidden;
+  overflow: hidden;
 }
 
 .images-main__item img {
   max-width: 100%;
-}
-
-.images-main__item_1,
-.images-main__item_4 {
-  border-radius: 50%/29%;
-}
-
-.images-main__item_2 {
-  border-radius: 50% 50% 0 50%;
-}
-
-.images-main__item_3 {
-  border-radius: 50% 0 50% 50%;
+  -webkit-transition: scale 0.3s ease 0s;
+  transition: scale 0.3s ease 0s;
 }
 
 .clients__title {
@@ -1369,16 +1363,21 @@ body._touch .menu__item._active .menu__arrow {
           justify-content: center;
 }
 
-.services__header:not(:last-child) {
+.services .header-block > * {
+  margin-bottom: 12px;
+}
+
+.services .header-block > *:last-child {
+  margin-bottom: 0px;
+}
+
+.services .header-block:not(:last-child) {
   margin-bottom: clamp(1.25rem, 1.25rem + 13 * (100vw - 20rem) / (1512 - 320), 2.0625rem);
 }
 
-.services__header_label:not(:last-child) {
+.services .header-block__label {
+  display: inline-block;
   margin-bottom: clamp(0.625rem, 0.625rem + 9 * (100vw - 20rem) / (1512 - 320), 1.1875rem);
-}
-
-.services__header_title:not(:last-child) {
-  margin-bottom: 0.75rem;
 }
 
 .services__items {
@@ -1458,22 +1457,16 @@ body._touch .menu__item._active .menu__arrow {
   z-index: 2;
 }
 
-.images-why:before {
-  content: "";
-  background: url("../img/why/decor.svg") 0 0/100% no-repeat;
-  position: absolute;
-  bottom: 0rem;
-  left: -0.75rem;
-  width: 7.625rem;
-  height: 7.625rem;
-}
-
 .images-why__item {
   overflow: hidden;
 }
 
 .images-why__item img {
   max-width: 100%;
+  -webkit-transition: -webkit-transform 0.3s ease 0s;
+  transition: -webkit-transform 0.3s ease 0s;
+  transition: transform 0.3s ease 0s;
+  transition: transform 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
 }
 
 .images-why__item-big {
@@ -1481,17 +1474,9 @@ body._touch .menu__item._active .menu__arrow {
       align-self: flex-end;
 }
 
-.images-why__item-big img {
-  border-radius: 91% 0 51% 51%/50% 0 31% 31%;
-}
-
 .images-why__item-small {
   -ms-flex-item-align: end;
       align-self: flex-end;
-}
-
-.images-why__item-small img {
-  border-radius: 50% 50% 50% 0/50% 50% 50% 0;
 }
 
 .content-why__header:not(:last-child) {
@@ -1504,37 +1489,6 @@ body._touch .menu__item._active .menu__arrow {
 
 .content-why__title:not(:last-child) {
   margin-bottom: clamp(1.25rem, 1.25rem + 20 * (100vw - 20rem) / (1512 - 320), 2.5rem);
-}
-
-.list-why-content__item--fl {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-column-gap: 0.625rem;
-     -moz-column-gap: 0.625rem;
-          column-gap: 0.625rem;
-  margin-bottom: 1rem;
-}
-
-.list-why-content__image {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-flex: 0;
-      -ms-flex: 0 0 2rem;
-          flex: 0 0 2rem;
-  height: 2rem;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  background: rgba(var(--color-bg-grey), 0.1);
-  border-radius: 2rem;
 }
 
 .list-why-content__item {
@@ -1558,12 +1512,16 @@ body._touch .menu__item._active .menu__arrow {
   width: 2rem;
   height: 2rem;
   border-radius: 2rem;
-  -webkit-transition: background 0.5s ease 0s;
-  transition: background 0.5s ease 0s;
+  -webkit-transition: -webkit-transform 0.3s ease 0s;
+  transition: -webkit-transform 0.3s ease 0s;
+  transition: transform 0.3s ease 0s;
+  transition: transform 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
 }
 
 .list-why-content__item:hover:before {
-  background: rgba(var(--color-bg-grey), 0.1) url("../img/why/red-check.svg") center no-repeat;
+  -webkit-transform: scale(1.3);
+      -ms-transform: scale(1.3);
+          transform: scale(1.3);
 }
 
 .advantages__container {
@@ -1601,7 +1559,10 @@ body._touch .menu__item._active .menu__arrow {
 
 .advantages__image img {
   max-width: 100%;
-  border-radius: 0 60% 50% 50%/0 50% 50% 50%;
+  -webkit-transition: -webkit-transform 0.3s ease 0s;
+  transition: -webkit-transform 0.3s ease 0s;
+  transition: transform 0.3s ease 0s;
+  transition: transform 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
 }
 
 .item-advantages {
@@ -1717,7 +1678,6 @@ body._touch .menu__item._active .menu__arrow {
 }
 
 .user-testimonial__avatar {
-  overflow: hidden;
   -webkit-box-flex: 0;
       -ms-flex: 0 0 4.25rem;
           flex: 0 0 4.25rem;
@@ -1725,21 +1685,6 @@ body._touch .menu__item._active .menu__arrow {
 
 .user-testimonial__avatar img {
   max-width: 100%;
-  -webkit-transform: scale(1.01);
-      -ms-transform: scale(1.01);
-          transform: scale(1.01);
-}
-
-.user-testimonial__avatar-john {
-  border-radius: 0 50% 50% 50%;
-}
-
-.user-testimonial__avatar-alice {
-  border-radius: 50% 0 50% 50%;
-}
-
-.user-testimonial__avatar-sophia {
-  border-radius: 50% 50% 0 50%;
 }
 
 .user-testimonial__full-name {
@@ -1856,6 +1801,7 @@ body._touch .menu__item._active .menu__arrow {
   transition: -webkit-transform 0.5s ease 0s;
   transition: transform 0.5s ease 0s;
   transition: transform 0.5s ease 0s, -webkit-transform 0.5s ease 0s;
+  will-change: transform;
 }
 
 .item-blog__body {
@@ -2345,7 +2291,7 @@ body._touch .menu__item._active .menu__arrow {
             flex: 0 1 50%;
   }
 
-  .services__header {
+  .services .header-block {
     max-width: 32rem;
   }
 
@@ -2901,6 +2847,7 @@ body._touch .menu__item._active .menu__arrow {
 
   .menu__link:hover {
     text-decoration: underline;
+    cursor: pointer;
   }
 
   body._pc .menu__sub-link:hover:before {
@@ -2955,5 +2902,23 @@ body._touch .menu__item._active .menu__arrow {
 
   .nonmodal__link:hover {
     text-decoration: underline;
+  }
+}
+
+@media (any-hover: hover), (pointer: fine) {
+  html:not([data-fls-touch]) .images-main__item:hover img {
+    scale: 1.05;
+  }
+
+  html:not([data-fls-touch]) .images-why__item:hover img {
+    -webkit-transform: scale(1.05);
+        -ms-transform: scale(1.05);
+            transform: scale(1.05);
+  }
+
+  html:not([data-fls-touch]) .advantages__image:hover img {
+    -webkit-transform: scale(1.05);
+        -ms-transform: scale(1.05);
+            transform: scale(1.05);
   }
 }
